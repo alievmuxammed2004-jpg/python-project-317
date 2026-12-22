@@ -1,6 +1,6 @@
 # Образ для деплоя на render. Править его не нужно: сборка зовёт `make build`,
 # запуск зовёт `make render-start`, и всё, что меняется по шагам, живёт в Makefile.
-FROM python:3.14-slim
+FROM python:3.15-slim
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends make nodejs npm \
