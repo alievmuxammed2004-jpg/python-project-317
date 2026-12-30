@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}{{ url.name }} — Анализатор страниц{% endblock %}
+
+{% block content %}
+  <section class="mx-auto w-full max-w-4xl px-6 py-12">
+    <a href="/urls" class="text-blue-700 hover:underline">← К списку сайтов</a>
+    <h1 class="mt-6 break-all text-3xl font-bold">{{ url.name }}</h1>
+    <dl class="mt-8 grid gap-4 rounded-xl border border-slate-200 bg-white p-6 sm:grid-cols-2">
+      <dt class="font-medium text-slate-600">ID</dt>
+      <dd>{{ url.id }}</dd>
+      <dt class="font-medium text-slate-600">Дата добавления</dt>
+      <dd>{{ url.created_at.strftime("%d.%m.%Y %H:%M") }}</dd>
+    </dl>
+  </section>
+{% endblock %}

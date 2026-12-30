@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}Сайты — Анализатор страниц{% endblock %}
+
+{% block content %}
+  <section class="mx-auto w-full max-w-6xl px-6 py-12">
+    <div class="mb-8 flex items-center justify-between gap-4">
+      <h1 class="text-3xl font-bold">Сайты</h1>
+      <a href="/" class="rounded bg-blue-600 px-4 py-2 font-medium text-white hover:bg-blue-700">Добавить сайт</a>
+    </div>
+
+    {% if urls %}
+      <div class="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+        <table class="w-full text-left text-sm">
+          <thead class="bg-slate-100 text-slate-600">
+            <tr>
+              <th class="px-5 py-3">ID</th>
+              <th class="px-5 py-3">Сайт</th>
+              <th class="px-5 py-3">Дата создания</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for url in urls %}
+              <tr class="border-t border-slate-200">
+                <td class="px-5 py-3">{{ url.id }}</td>
+                <td class="px-5 py-3"><a class="text-blue-700 hover:underline" href="{{ request.url_for('urls_show', url_id=url.id) }}">{{ url.name }}</a></td>
+                <td class="px-5 py-3">{{ url.created_at.strftime("%d.%m.%Y") }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p class="rounded-xl border border-slate-200 bg-white p-6 text-slate-600">Сайтов пока нет.</p>
+    {% endif %}
+  </section>
+{% endblock %}
